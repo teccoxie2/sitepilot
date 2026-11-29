@@ -1,7 +1,7 @@
 {
   "ledger_id": "sitepilot-content-claims-v1",
   "version": 1,
-  "checked_at": "2026-08-14",
+  "checked_at": "2026-11-29",
   "review_cycle_days": 31,
   "entries": [
     {
@@ -16,7 +16,7 @@
       "formula": null,
       "conditions": "Illustrative scenario only; do not present as a research result or market average.",
       "owner": "SitePilot editorial",
-      "review_date": "2026-09-14",
+      "review_date": "2026-12-29",
       "status": "example"
     },
     {
@@ -31,7 +31,7 @@
       "formula": null,
       "conditions": "Planning scenario; replace defaults with an internal baseline before approval.",
       "owner": "SitePilot editorial",
-      "review_date": "2026-09-14",
+      "review_date": "2026-12-29",
       "status": "example"
     },
     {
@@ -46,7 +46,7 @@
       "formula": null,
       "conditions": "Applicability depends on industry, organization size, scope, and cost model.",
       "owner": "SitePilot editorial",
-      "review_date": "2026-09-14",
+      "review_date": "2026-12-29",
       "status": "estimate"
     },
     {
@@ -61,7 +61,7 @@
       "formula": null,
       "conditions": "No external study is claimed until a source, sample, date, and method are supplied.",
       "owner": "SitePilot editorial",
-      "review_date": "2026-09-14",
+      "review_date": "2026-12-29",
       "status": "example"
     },
     {
@@ -76,7 +76,7 @@
       "formula": null,
       "conditions": "Record the vendor set, scoring version, and switching-cost assumptions before using for approval.",
       "owner": "SitePilot editorial",
-      "review_date": "2026-09-14",
+      "review_date": "2026-12-29",
       "status": "estimate"
     },
     {
@@ -91,7 +91,7 @@
       "formula": null,
       "conditions": "User inputs must replace defaults and be retained in the exported decision artifact.",
       "owner": "SitePilot editorial",
-      "review_date": "2026-09-14",
+      "review_date": "2026-12-29",
       "status": "example"
     },
     {
@@ -106,7 +106,7 @@
       "formula": null,
       "conditions": "Do not imply a tracked Fortune 500 study without a public source and sample definition.",
       "owner": "SitePilot editorial",
-      "review_date": "2026-09-14",
+      "review_date": "2026-12-29",
       "status": "example"
     },
     {
@@ -121,7 +121,7 @@
       "formula": null,
       "conditions": "Replace defaults with a named workflow, pilot baseline, and measured cost before calling an outcome verified.",
       "owner": "SitePilot editorial",
-      "review_date": "2026-09-14",
+      "review_date": "2026-12-29",
       "status": "example"
     },
     {
@@ -136,7 +136,7 @@
       "formula": null,
       "conditions": "Record the organization baseline, measurement window, and business definition before reporting a result.",
       "owner": "SitePilot editorial",
-      "review_date": "2026-09-14",
+      "review_date": "2026-12-29",
       "status": "example"
     },
     {
@@ -151,7 +151,7 @@
       "formula": null,
       "conditions": "Add a risk register, service-level evidence, and review date before describing measured performance.",
       "owner": "SitePilot editorial",
-      "review_date": "2026-09-14",
+      "review_date": "2026-12-29",
       "status": "estimate"
     },
     {
@@ -167,7 +167,7 @@
       "formula": null,
       "conditions": "Register each new quantitative input before publishing; classify as verified, estimate, example, or remove.",
       "owner": "SitePilot editorial",
-      "review_date": "2026-09-14",
+      "review_date": "2026-12-29",
       "status": "review"
     },
     {
@@ -182,7 +182,7 @@
       "formula": "weighted total = sum(score / 5 * dimension weight)",
       "conditions": "Internal starting weights only; replace with buyer-approved criteria and dated evidence before approval.",
       "owner": "SitePilot product",
-      "review_date": "2026-11-14",
+      "review_date": "2026-12-29",
       "status": "example"
     },
     {
@@ -197,7 +197,7 @@
       "formula": "base input × size × industry × scope × timeline × use-case factors",
       "conditions": "This is a planning scenario, not a quote or market benchmark; replace defaults with dated vendor quotes and internal costs.",
       "owner": "SitePilot product",
-      "review_date": "2026-11-14",
+      "review_date": "2026-12-29",
       "status": "estimate"
     },
     {
@@ -212,7 +212,7 @@
       "formula": "weighted total = sum(platform score / 5 * dimension weight)",
       "conditions": "Illustrative fit signal only; validate with measured traffic, migration inventory, support terms, and a current quote.",
       "owner": "SitePilot product",
-      "review_date": "2026-11-14",
+      "review_date": "2026-12-29",
       "status": "example"
     },
     {
@@ -227,7 +227,7 @@
       "formula": null,
       "conditions": "Do not present these values as a third-party benchmark or guarantee; verify current plans, renewal terms, test windows, and production performance before purchase.",
       "owner": "SitePilot editorial",
-      "review_date": "2026-09-14",
+      "review_date": "2026-12-29",
       "status": "example"
     },
     {
@@ -242,7 +242,7 @@
       "formula": null,
       "conditions": "Confirm current plans and test representative prompts; do not present the values as a third-party benchmark or universal ranking.",
       "owner": "SitePilot editorial",
-      "review_date": "2026-09-14",
+      "review_date": "2026-12-29",
       "status": "example"
     },
     {
@@ -257,7 +257,7 @@
       "formula": null,
       "conditions": "Do not present these values as a reproducible third-party benchmark or guarantee; verify theme versions, test stack, test window, plan terms, and production performance before purchase.",
       "owner": "SitePilot editorial",
-      "review_date": "2026-09-14",
+      "review_date": "2026-12-29",
       "status": "example"
     },
     {
@@ -272,7 +272,7 @@
       "formula": null,
       "conditions": "Do not present these values as a third-party benchmark or guarantee; verify current plans, renewal terms, test windows, support terms, and production performance before purchase.",
       "owner": "SitePilot editorial",
-      "review_date": "2026-09-14",
+      "review_date": "2026-12-29",
       "status": "example"
     },
     {
@@ -287,7 +287,7 @@
       "formula": null,
       "conditions": "Do not present these values as survey results, universal rankings, or a guarantee; verify current pricing, limits, portability, and project fit before committing.",
       "owner": "SitePilot editorial",
-      "review_date": "2026-09-14",
+      "review_date": "2026-12-29",
       "status": "example"
     },
     {
@@ -302,7 +302,7 @@
       "formula": null,
       "conditions": "Not a controlled live-project test or third-party benchmark; replace time-saving, quality, and ROI scenarios with a dated buyer baseline before purchase.",
       "owner": "SitePilot editorial",
-      "review_date": "2026-09-14",
+      "review_date": "2026-12-29",
       "status": "example"
     },
     {
@@ -317,7 +317,7 @@
       "formula": null,
       "conditions": "Not deliverability tests, survey results, or a third-party benchmark; verify plans, list limits, inbox performance, and current pricing before committing.",
       "owner": "SitePilot editorial",
-      "review_date": "2026-09-14",
+      "review_date": "2026-12-29",
       "status": "example"
     },
     {
@@ -332,7 +332,7 @@
       "formula": null,
       "conditions": "Replace with current quotes, workflow samples, implementation scope, and internal cost assumptions before approval; fit values are not universal rankings.",
       "owner": "SitePilot editorial",
-      "review_date": "2026-09-14",
+      "review_date": "2026-12-29",
       "status": "example"
     },
     {
@@ -347,7 +347,7 @@
       "formula": null,
       "conditions": "Not customer case studies or measured SitePilot results; replace assumptions with dated internal baselines, pilot evidence, or vendor documentation before approval.",
       "owner": "SitePilot editorial",
-      "review_date": "2026-09-14",
+      "review_date": "2026-12-29",
       "status": "example"
     },
     {
@@ -362,7 +362,7 @@
       "formula": null,
       "conditions": "Not controlled production tests or vendor guarantees; verify plan scope, keyword coverage, measurement window, and buyer baseline before procurement.",
       "owner": "SitePilot editorial",
-      "review_date": "2026-09-14",
+      "review_date": "2026-12-29",
       "status": "example"
     },
     {
@@ -377,7 +377,7 @@
       "formula": null,
       "conditions": "Not a tracked research study or customer case-study result; replace with a dated research sample, project definition, measurement window, and source before using as evidence.",
       "owner": "SitePilot editorial",
-      "review_date": "2026-09-14",
+      "review_date": "2026-12-29",
       "status": "example"
     },
     {
@@ -392,7 +392,7 @@
       "formula": null,
       "conditions": "Not a live procurement benchmark or controlled test; verify current vendor set, scoring version, contracts, switching costs, sample, and formula before selection.",
       "owner": "SitePilot editorial",
-      "review_date": "2026-09-14",
+      "review_date": "2026-12-29",
       "status": "example"
     },
     {
@@ -407,7 +407,7 @@
       "formula": null,
       "conditions": "Not measured portfolio outcomes or third-party benchmarks; replace with dated industry samples, cost definitions, measurement windows, and internal baselines.",
       "owner": "SitePilot editorial",
-      "review_date": "2026-09-14",
+      "review_date": "2026-12-29",
       "status": "example"
     },
     {
@@ -422,7 +422,7 @@
       "formula": null,
       "conditions": "Not measured outcomes or a third-party benchmark; replace with dated investment portfolio samples, allocation formulas, risk-adjustment method, and current internal data.",
       "owner": "SitePilot editorial",
-      "review_date": "2026-09-14",
+      "review_date": "2026-12-29",
       "status": "example"
     },
     {
@@ -437,7 +437,7 @@
       "formula": null,
       "conditions": "Not measured implementation outcomes; replace with a project baseline, phase definitions, adoption calculation, pilot evidence, and review date before treating as a target benchmark.",
       "owner": "SitePilot editorial",
-      "review_date": "2026-09-14",
+      "review_date": "2026-12-29",
       "status": "example"
     },
     {
@@ -452,7 +452,7 @@
       "formula": null,
       "conditions": "Not measured SitePilot results or third-party benchmarks; replace with dated project baselines, adoption/ROI formulas, industry samples, and source evidence before approval.",
       "owner": "SitePilot editorial",
-      "review_date": "2026-09-14",
+      "review_date": "2026-12-29",
       "status": "example"
     }
   ]

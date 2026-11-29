@@ -1,6 +1,6 @@
 # SitePilot 内容主张台账
 
-最后更新：2026-08-15
+最后更新：2026-11-29
 范围：第一轮战略收敛涉及的高风险量化主张
 
 机器可校验版本：`src/data/evidence/sitepilot-claim-ledger-v1.json`。Markdown 表格用于编辑阅读，JSON 记录完整的来源、样本、日期、公式、适用条件、负责人、复核日期和状态字段；两者由 `npm run claims:ledger` 校验一致。

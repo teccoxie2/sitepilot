@@ -18,6 +18,7 @@ import {
 } from 'lucide-react'
 import { trackReportExport, trackReportShare, trackToolComplete, trackToolStart } from '@/components/GoogleAnalytics'
 import toolModel from '@/data/evidence/sitepilot-tool-model-v1.json'
+import { implementationPaybackMonths } from '@/lib/implementation-payback'
 
 type CompanySize = '1000-5000' | '5000-15000' | '15000-50000' | '50000+'
 type Industry =
@@ -194,14 +195,20 @@ export default function AIImplementationCostCalculatorClient() {
   const totalNetBenefit = year1Net + year2Net + year3Net
   const roi = Math.round((totalNetBenefit / (implementationWithContingency + annualOperatingCost * 3)) * 100)
   const riskAdjustedROI = Math.round(roi * riskAdjustment)
-  const monthlyNetBenefit = (annualBenefit - annualOperatingCost) / 12
-  const breakEvenMonths = Math.max(implementationModel.break_even_minimum_months, Math.round(implementationWithContingency / Math.max(monthlyNetBenefit, 1)))
+  const breakEvenMonths = implementationPaybackMonths(implementationWithContingency, annualOperatingCost, annualBenefit, [
+    implementationModel.benefit_ramp.year_1,
+    implementationModel.benefit_ramp.year_2,
+    implementationModel.benefit_ramp.year_3,
+  ])
+  const breakEvenLabel = breakEvenMonths === null
+    ? 'Not recovered within 36 months under these assumptions'
+    : `${breakEvenMonths} months`
 
   const summaryCards = [
     { value: formatCurrency(Math.round(implementationWithContingency)), label: 'Estimated implementation budget' },
     { value: formatCurrency(Math.round(annualOperatingCost)), label: 'Estimated annual operating cost' },
     { value: `${riskAdjustedROI}%`, label: 'Risk-adjusted 3-year ROI' },
-    { value: `${breakEvenMonths} months`, label: 'Estimated break-even timing' },
+    { value: breakEvenLabel, label: 'Estimated break-even timing' },
   ]
 
   function startTracking() {
@@ -248,7 +255,7 @@ export default function AIImplementationCostCalculatorClient() {
       `Implementation budget: ${formatRange(Math.round(implementationWithContingency * implementationModel.estimate_range.low), Math.round(implementationWithContingency * implementationModel.estimate_range.high))}`,
       `Annual operating cost: ${formatCurrency(Math.round(annualOperatingCost))}`,
       `Risk-adjusted 3-year ROI: ${riskAdjustedROI}%`,
-      `Break-even: ${breakEvenMonths} months`,
+      `Break-even: ${breakEvenLabel}`,
       '',
       'This is an illustrative planning scenario. Replace defaults with dated vendor quotes, internal labor costs, pilot evidence, legal review, and your own baseline before approval.',
     ].join('\n')
@@ -526,7 +533,7 @@ export default function AIImplementationCostCalculatorClient() {
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="rounded-[1.5rem] border border-white/80 bg-white p-5">
                     <div className="text-sm text-slate-500">Break-even</div>
-                    <div className="mt-2 text-2xl font-semibold text-slate-950">{breakEvenMonths} months</div>
+                    <div className="mt-2 text-2xl font-semibold text-slate-950">{breakEvenLabel}</div>
                   </div>
                   <div className="rounded-[1.5rem] border border-white/80 bg-white p-5">
                     <div className="text-sm text-slate-500">Annual operating cost</div>
@@ -689,7 +696,7 @@ export default function AIImplementationCostCalculatorClient() {
                 </div>
                 <div>
                   <div className="text-sm text-slate-300">Break-even timing</div>
-                  <div className="mt-2 text-3xl font-semibold tracking-[-0.04em]">{breakEvenMonths} months</div>
+                  <div className="mt-2 text-3xl font-semibold tracking-[-0.04em]">{breakEvenLabel}</div>
                 </div>
               </div>
             </div>

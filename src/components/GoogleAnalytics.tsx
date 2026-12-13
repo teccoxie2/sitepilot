@@ -1,10 +1,7 @@
 'use client'
 
-import Script from 'next/script'
-
-interface GoogleAnalyticsProps {
-  measurementId: string
-}
+import { useEffect } from 'react'
+import { usePathname } from 'next/navigation'
 
 type AnalyticsParamValue = string | number | boolean | undefined
 
@@ -14,8 +11,6 @@ export interface AnalyticsEventParams {
   value?: number
   [key: string]: AnalyticsParamValue
 }
-
-type GtagFunction = (command: string, target: string, parameters?: AnalyticsEventParams) => void
 
 export const ANALYTICS_EVENTS = {
   TOOL_START: 'tool_start',
@@ -37,39 +32,34 @@ const eventCategories: Record<AnalyticsEventName, string> = {
   [ANALYTICS_EVENTS.AFFILIATE_CLICK]: 'affiliate',
 }
 
-declare global {
-  interface Window {
-    gtag?: GtagFunction
-    dataLayer?: unknown[]
+let frame: HTMLIFrameElement | undefined
+function stopFrame(){frame?.remove();frame=undefined}
+let lastPath = ''
+function send(name:string, detail?:string) {
+  if(typeof window==='undefined'||!hasConsent()||!window.crypto?.getRandomValues) return
+  const path = location.pathname
+  if(name==='page_view' && path===lastPath) return
+  if(name==='page_view') lastPath=path
+  if(!frame){
+    frame=document.createElement('iframe');frame.style.cssText='position:fixed;left:-500px;top:0;width:100px;height:100px;pointer-events:none;border:0';frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');frame.title='Optional analytics';frame.referrerPolicy='no-referrer';frame.src='/measurement.html';
+    frame.onload=()=>{if(frame)frame.dataset.ready='1'};
+    document.body.append(frame);
   }
+  const target=frame;
+  const post=()=>{if(target===frame && hasConsent())target.contentWindow?.postMessage({name,path:path,detail},location.origin)};
+  if(target.dataset.ready)post();else target.addEventListener('load',post,{once:true});
+}
+export default function GoogleAnalytics() {
+  const path = usePathname()
+  useEffect(()=>{
+    if(path) send('page_view')
+    return ()=>{ if(!hasConsent()){lastPath='';stopFrame()} }
+  },[path])
+  return null
 }
 
-export default function GoogleAnalytics({ measurementId }: GoogleAnalyticsProps) {
-  const normalizedMeasurementId = measurementId.trim()
-
-  if (!/^G-[A-Z0-9]+$/.test(normalizedMeasurementId)) {
-    return null
-  }
-
-  return (
-    <>
-      <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${normalizedMeasurementId}`}
-        strategy="afterInteractive"
-      />
-      <Script id="google-analytics" strategy="afterInteractive">
-        {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', '${normalizedMeasurementId}', {
-            page_title: document.title,
-            page_location: window.location.href,
-          });
-        `}
-      </Script>
-    </>
-  )
+function hasConsent() {
+  try { return localStorage.getItem('sitepilot-analytics-consent') === 'accepted' && navigator.doNotTrack !== '1' && !(navigator as Navigator & {globalPrivacyControl?: boolean}).globalPrivacyControl } catch { return false }
 }
 
 // Legacy positional arguments remain supported for existing callers.
@@ -85,29 +75,8 @@ export function trackEvent(
     typeof categoryOrParams === 'string'
       ? { category: categoryOrParams, label, value }
       : categoryOrParams
-  const { category, label: eventLabel, value: eventValue, ...customParams } = params
-  const eventParams = {
-    ...customParams,
-    event_category: category,
-    event_label: eventLabel,
-    value: eventValue,
-    page_path: typeof window === 'undefined' ? undefined : window.location.pathname,
-  }
-  const definedParams = Object.fromEntries(
-    Object.entries(eventParams).filter(([, paramValue]) => paramValue !== undefined),
-  ) as AnalyticsEventParams
-
-  if (typeof window === 'undefined') return
-
-  if (window.gtag) {
-    window.gtag('event', action, definedParams)
-    return
-  }
-
-  // The consent-gated script can take a moment to attach gtag after the user
-  // enables analytics. Keep consented events in Google's standard queue so
-  // the first interaction is not lost during that loading window.
-  window.dataLayer?.push(['event', action, definedParams])
+  const detail = action==='report_export'?params.format:action==='report_share'?params.share_channel:undefined
+  send(action,typeof detail==='string'?detail:undefined)
 }
 
 function trackNamedEvent(eventName: AnalyticsEventName, params: AnalyticsEventParams = {}) {

@@ -264,6 +264,13 @@ export default function HomePage() {
           })}
         </section>
 
+        <section className="mb-12 max-w-4xl">
+          <h2 className="text-2xl font-semibold text-slate-950">Is an AI writing tool worth the cost?</h2>
+          <p className="mt-3 leading-7 text-slate-700 [&_a]:text-indigo-700 [&_a]:underline">
+            <Link href="/ai-content-generator-comparison">Compare five AI writing tools</Link> on the same brief. Then use the <Link href="/ai-tools-cost-benefit-analysis-2026">cost-benefit worksheet</Link> to see whether editing time eats into your savings. For a wider rollout, <Link href="/ai-implementation-cost-calculator-enterprise-2026">estimate implementation costs and three-year ROI</Link>.
+          </p>
+        </section>
+
         <section className="page-card p-8 md:p-10 mb-16">
           <div className="max-w-4xl mb-8">
             <div className="text-sm uppercase tracking-[0.22em] text-indigo-600/80 mb-3">Web infrastructure entry points</div>

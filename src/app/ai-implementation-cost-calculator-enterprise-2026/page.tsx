@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import SchemaMarkup from '@/components/SchemaMarkup'
 import AIImplementationCostCalculatorClient from './AIImplementationCostCalculatorClient'
 
-const pageTitle = 'Enterprise AI Implementation Cost Calculator 2026 | ROI Planning Tool | SitePilot'
+const pageTitle = 'Enterprise AI Cost Calculator: Budget & ROI | SitePilot'
 const pageDescription =
   'Calculate enterprise AI implementation cost, annual operating expense, risk-adjusted ROI, and break-even timing with a practical 3-year planning model.'
 const pageUrl = 'https://sitepilot.co/ai-implementation-cost-calculator-enterprise-2026'

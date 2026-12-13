@@ -60,12 +60,12 @@ if (!analyticsSource.includes('provider,') || !analyticsSource.includes('plan,')
   console.error('Analytics contract failed: affiliate_click does not expose provider, plan, and source parameters')
   process.exit(1)
 }
-if (!analyticsSource.includes('page_path:')) {
+if (!read('public/measurement.js').includes('page_path:')) {
   console.error('Analytics contract failed: events do not expose a query-free page_path parameter')
   process.exit(1)
 }
-if (!analyticsSource.includes('dataLayer?.push')) {
-  console.error('Analytics contract failed: consented events are dropped before gtag is ready')
+if (!analyticsSource.includes("postMessage(") || !analyticsSource.includes('!hasConsent()') || analyticsSource.includes('googletagmanager')) {
+  console.error('Analytics contract failed: expected consent-gated first-party transport')
   process.exit(1)
 }
 

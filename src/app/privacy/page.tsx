@@ -25,7 +25,7 @@ const sections = [
   {
     title: '2. Information collection',
     body:
-      'We collect minimal data required to provide our services. Optional Google Analytics 4 (GA4) loads only after a visitor opts in, while server-side logs support security monitoring. No personally identifiable information is stored without explicit consent.',
+      'We collect minimal data required to provide our services. Optional Google Analytics 4 (GA4) loads only after a visitor opts in, and measures page visits and actions such as tool completion. Change your choice via Analytics preferences below the footer. Server-side logs support security monitoring. No personally identifiable information is stored without explicit consent.',
     icon: Eye,
   },
   {

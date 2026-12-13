@@ -361,13 +361,13 @@ export default function AIImplementationCostCalculatorClient() {
                   </div>
 
                   <div className="rounded-[1.5rem] border border-slate-200 bg-slate-50 p-5">
-                    <div className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-slate-600">Illustrative benchmark snapshot</div>
+                    <div className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-slate-600">What to verify before funding</div>
                     <div className="grid gap-3 sm:grid-cols-2">
                       {[
-                        '$2.5M illustrative enterprise implementation',
-                        '245% illustrative 3-year ROI',
-                        '18-month illustrative break-even',
-                        '85% illustrative success rate with planning discipline',
+                        'Implementation quote and contingency',
+                        'Annual operating costs',
+                        'Hours saved after human review',
+                        'Time to reach full adoption',
                       ].map((item) => (
                         <div key={item} className="rounded-2xl border border-white/80 bg-white px-4 py-3 text-sm text-slate-700">
                           {item}
@@ -640,7 +640,7 @@ export default function AIImplementationCostCalculatorClient() {
               3-year model
             </div>
             <h2 className="mb-4 text-3xl font-semibold tracking-[-0.04em] text-slate-950 md:text-5xl">
-              Model cash impact across three years instead of pretending the implementation ends at launch.
+              Break-even is the first month when cumulative benefits cover implementation and operating costs. If costs are not recovered within 36 months, the model gives no payback date. <Link className="underline" href="/ai-tools-cost-benefit-analysis-2026">Test lower savings in the cost-benefit worksheet</Link> before expanding the rollout.
             </h2>
           </div>
 

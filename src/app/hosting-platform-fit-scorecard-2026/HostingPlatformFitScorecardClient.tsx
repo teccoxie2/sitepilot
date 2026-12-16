@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { Check, Clipboard, Download, FileText, Printer, Share2 } from 'lucide-react'
-import { trackReportExport, trackReportShare, trackToolComplete, trackToolStart } from '@/components/GoogleAnalytics'
+import { hasConsent, trackReportExport, trackReportShare, trackToolComplete, trackToolStart } from '@/components/GoogleAnalytics'
 import toolModel from '@/data/evidence/sitepilot-tool-model-v1.json'
 
 type SiteType = 'brochure' | 'wordpress' | 'commerce' | 'application'
@@ -156,7 +156,7 @@ export default function HostingPlatformFitScorecardClient() {
   const leadingPlatform = rankedPlatforms[0]
 
   function startTracking() {
-    if (startedRef.current) return
+    if (startedRef.current || !hasConsent()) return
     startedRef.current = true
     trackToolStart('hosting_platform_fit_scorecard')
   }

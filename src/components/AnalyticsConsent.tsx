@@ -37,7 +37,7 @@ export default function AnalyticsConsent({ measurementId }: { measurementId?: st
   const consent = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 
   const [editing, setEditing] = useState(false)
-  if (!measurementId) return null
+  if (!measurementId || !/^G-[A-Z0-9]+$/.test(measurementId)) return null
   function choose(value: Exclude<Consent, null>) {
     if(value==='rejected') for(const part of document.cookie.split(';')) {
       const name=part.trim().split('=')[0]
@@ -50,7 +50,7 @@ export default function AnalyticsConsent({ measurementId }: { measurementId?: st
   return (
     <>
       {consent === 'accepted' ? <GoogleAnalytics /> : null}
-      <div className="py-3 text-center text-sm">
+      <div data-sitepilot-measurement={measurementId} className="py-3 text-center text-sm">
         <button type="button" className="underline" onClick={() => setEditing(true)}>Analytics preferences</button>
         {consent && <span> · {consent === 'accepted' ? 'On' : 'Off'}</span>}
       </div>

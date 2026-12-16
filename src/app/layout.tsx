@@ -8,7 +8,11 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import AnalyticsConsent from "@/components/AnalyticsConsent";
 
-const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+const configuredId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+// Only repair the exact legacy SitePilot value; leave all other validation unchanged.
+const gaMeasurementId = /^N\r?\nG-ZEHW3WYWXL$/.test(configuredId?.trim() ?? '')
+  ? 'G-ZEHW3WYWXL'
+  : configuredId;
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

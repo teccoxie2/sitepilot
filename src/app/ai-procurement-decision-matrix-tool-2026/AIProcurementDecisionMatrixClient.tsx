@@ -7,6 +7,7 @@ import {
   trackReportExport,
   trackReportShare,
   trackToolComplete,
+  hasConsent,
   trackToolStart,
 } from '@/components/GoogleAnalytics'
 import toolModel from '@/data/evidence/sitepilot-tool-model-v1.json'
@@ -120,7 +121,7 @@ export default function AIProcurementDecisionMatrixClient() {
           : `${leadingVendor} is the current weighted leader. Validate the remaining evidence before approval.`
 
   function startTracking() {
-    if (startedRef.current) return
+    if (startedRef.current || !hasConsent()) return
     startedRef.current = true
     trackToolStart('ai_procurement_decision_matrix')
   }

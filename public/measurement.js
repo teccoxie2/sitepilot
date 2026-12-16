@@ -2,7 +2,8 @@
   const allowed = () => parent !== window && location.hostname === 'sitepilot.co' && !location.search && !location.hash && navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl && localStorage.getItem('sitepilot-analytics-consent') === 'accepted';
   if (!allowed()) return;
   history.replaceState(null,'','/');
-  const id = 'G-ZEHW3WYWXL';
+  const id = parent.document.querySelector('[data-sitepilot-measurement]')?.dataset.sitepilotMeasurement;
+  if (!/^G-[A-Z0-9]+$/.test(id || '')) return;
   window.dataLayer = [];
   function ga(){window.dataLayer.push(arguments)}
   ga('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});

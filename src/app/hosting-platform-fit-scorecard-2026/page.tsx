@@ -5,7 +5,7 @@ import SchemaMarkup from '@/components/SchemaMarkup'
 import { normalizeMetadata } from '@/lib/seo'
 import HostingPlatformFitScorecardClient from './HostingPlatformFitScorecardClient'
 
-const pageTitle = 'Hosting Platform Fit Scorecard 2026 | SitePilot'
+const pageTitle = 'Managed WordPress vs Shared vs Cloud Hosting | SitePilot'
 const pageDescription =
   'Score managed WordPress, shared, and cloud hosting by site type, traffic, migration complexity, SEO control, and support needs.'
 const pageUrl = 'https://sitepilot.co/hosting-platform-fit-scorecard-2026'

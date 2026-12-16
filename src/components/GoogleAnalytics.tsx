@@ -58,7 +58,7 @@ export default function GoogleAnalytics() {
   return null
 }
 
-function hasConsent() {
+export function hasConsent() {
   try { return localStorage.getItem('sitepilot-analytics-consent') === 'accepted' && navigator.doNotTrack !== '1' && !(navigator as Navigator & {globalPrivacyControl?: boolean}).globalPrivacyControl } catch { return false }
 }
 
